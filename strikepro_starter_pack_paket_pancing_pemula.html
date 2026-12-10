@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRIKEPRO // STARTER PACK — Paket Pancing Pemula Lengkap</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Chakra Petch & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Chakra Petch', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#040b16',
+                            900: '#0a192f',
+                            800: '#112240',
+                            700: '#1d3557',
+                            600: '#2a4d7d',
+                        },
+                        accent: {
+                            orange: '#ff5e14',
+                            orangeHover: '#e04800',
+                            cyan: '#00d4ff',
+                        }
+                    },
+                    borderRadius: {
+                        none: '0px',
+                        DEFAULT: '0px',
+                        sm: '0px',
+                        md: '0px',
+                        lg: '0px',
+                        xl: '0px',
+                        '2xl': '0px',
+                        full: '0px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Memastikan 100% elemen bersudut kotak tegas (0px) */
+        *, *::before, *::after {
+            border-radius: 0px !important;
+        }
+        /* Pola grid taktis */
+        .bg-grid-navy {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+        }
+        /* Bayangan kotak tegas */
+        .shadow-boxy {
+            box-shadow: 6px 6px 0px 0px #ff5e14;
+        }
+        .shadow-boxy-cyan {
+            box-shadow: 6px 6px 0px 0px #00d4ff;
+        }
+        .shadow-boxy-navy {
+            box-shadow: 6px 6px 0px 0px #0a192f;
+        }
+        .dark .shadow-boxy-navy {
+            box-shadow: 6px 6px 0px 0px #00d4ff;
+        }
+
+        /* =========================================================
+           ANIMASI 4D CINEMA-GRADE ANIME HIDUP (SHIROKO & NONOMI)
+           ========================================================= */
+        @keyframes animeFloatL {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes animeFloatR {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        /* Gerakan Bernapas Tubuh & Bahu */
+        @keyframes bodyBreathe {
+            0%, 100% { transform: scaleY(1) translateY(0px); }
+            50% { transform: scaleY(1.016) translateY(-1.2px); }
+        }
+        /* Gerakan Kepala Halus Proporsional */
+        @keyframes headSwayL {
+            0%, 100% { transform: rotate(-1.8deg) translateY(0px); }
+            40% { transform: rotate(0.8deg) translateY(-1px); }
+            75% { transform: rotate(-2.8deg) translateY(0.5px); }
+        }
+        @keyframes headSwayR {
+            0%, 100% { transform: rotate(1.8deg) translateY(0px); }
+            40% { transform: rotate(3.2deg) translateY(-1px); }
+            75% { transform: rotate(-0.8deg) translateY(0.5px); }
+        }
+        /* Kedipan Kelopak Mata Alami */
+        @keyframes eyelidBlink {
+            0%, 45%, 49%, 91%, 95%, 100% { transform: scaleY(1); }
+            47%, 93% { transform: scaleY(0.05); }
+        }
+        /* Gerakan Bibir Senyum & Berbicara Ritmis */
+        @keyframes mouthSpeak4D {
+            0%, 100% { transform: scaleY(0.85) scaleX(1); }
+            25% { transform: scaleY(1.22) scaleX(0.96); }
+            50% { transform: scaleY(0.78) scaleX(1.04); }
+            75% { transform: scaleY(1.28) scaleX(0.94); }
+        }
+        @keyframes mouthGentleSmile {
+            0%, 100% { transform: scale(1, 1); }
+            50% { transform: scale(1.08, 1.18); }
+        }
+        /* Gerakan Telinga Serigala Shiroko */
+        @keyframes wolfEarL {
+            0%, 80%, 100% { transform: rotate(0deg); }
+            84% { transform: rotate(-8deg); }
+            89% { transform: rotate(3deg); }
+            94% { transform: rotate(-4deg); }
+        }
+        @keyframes wolfEarR {
+            0%, 74%, 100% { transform: rotate(0deg); }
+            78% { transform: rotate(8deg); }
+            83% { transform: rotate(-3deg); }
+            88% { transform: rotate(4deg); }
+        }
+        /* Rambut, Pita & Syal Tertiup Angin Laut */
+        @keyframes seaBreeze {
+            0%, 100% { transform: skewX(0deg) rotate(0deg); }
+            50% { transform: skewX(-3.2deg) rotate(1.8deg); }
+        }
+        /* Pose Tangan Peace Sign / Memegang Joran */
+        @keyframes handGesture {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-4deg) translateY(-1.5px); }
+        }
+        /* Denyut Pipi Merona Subsurface */
+        @keyframes cheekBlush {
+            0%, 100% { opacity: 0.65; }
+            50% { opacity: 0.92; }
+        }
+        /* Halo Neon Bercahaya */
+        @keyframes haloHover {
+            0%, 100% { transform: translateY(0px) scale(1); filter: brightness(1); }
+            50% { transform: translateY(-2.5px) scale(1.03); filter: brightness(1.3); }
+        }
+        /* Partikel Cahaya 4D */
+        @keyframes lightMote {
+            0%, 100% { opacity: 0.25; transform: scale(0.75) translateY(0px); }
+            50% { opacity: 1; transform: scale(1.2) translateY(-4px); }
+        }
+
+        .anim-float-l { animation: animeFloatL 3.8s ease-in-out infinite; }
+        .anim-float-r { animation: animeFloatR 4.2s ease-in-out 0.4s infinite; }
+        .anim-breathe { transform-box: fill-box; transform-origin: bottom center; animation: bodyBreathe 3s ease-in-out infinite; }
+        .anim-head-l { transform-box: fill-box; transform-origin: 50% 88%; animation: headSwayL 4.6s ease-in-out infinite; }
+        .anim-head-r { transform-box: fill-box; transform-origin: 50% 88%; animation: headSwayR 4.4s ease-in-out infinite; }
+        .anim-blink { transform-box: fill-box; transform-origin: center; animation: eyelidBlink 4.6s infinite; }
+        .anim-talk { transform-box: fill-box; transform-origin: center; animation: mouthSpeak4D 1.9s ease-in-out infinite; }
+        .anim-smile { transform-box: fill-box; transform-origin: center; animation: mouthGentleSmile 2.4s ease-in-out infinite; }
+        .anim-ear-l { transform-box: fill-box; transform-origin: bottom right; animation: wolfEarL 5.2s ease-in-out infinite; }
+        .anim-ear-r { transform-box: fill-box; transform-origin: bottom left; animation: wolfEarR 5.6s ease-in-out infinite; }
+        .anim-breeze { transform-box: fill-box; transform-origin: top center; animation: seaBreeze 3.4s ease-in-out infinite; }
+        .anim-hand { transform-box: fill-box; transform-origin: bottom center; animation: handGesture 2.4s ease-in-out infinite; }
+        .anim-blush { animation: cheekBlush 2.8s ease-in-out infinite; }
+        .anim-halo { transform-box: fill-box; transform-origin: center; animation: haloHover 3.2s ease-in-out infinite; }
+        .anim-mote-1 { transform-box: fill-box; transform-origin: center; animation: lightMote 2.2s ease-in-out infinite; }
+        .anim-mote-2 { transform-box: fill-box; transform-origin: center; animation: lightMote 2.7s ease-in-out 0.9s infinite; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-accent-orange selection:text-white">
+
+    <!-- GLOBAL SVG DEFS UNTUK RENDERING 4D CINEMA-GRADE (SUBSURFACE SKIN, HAIR SILK, EYE CRYSTALS) -->
+    <svg width="0" height="0" class="hidden" aria-hidden="true">
+        <defs>
+            <!-- Kulit Anime Subsurface Scattering -->
+            <radialGradient id="anime-skin" cx="42%" cy="34%" r="65%">
+                <stop offset="0%" stop-color="#fffaf7"/>
+                <stop offset="52%" stop-color="#ffe6d8"/>
+                <stop offset="86%" stop-color="#f3c1ab"/>
+                <stop offset="100%" stop-color="#d4967d"/>
+            </radialGradient>
+            <linearGradient id="anime-neck-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#c9846b"/>
+                <stop offset="55%" stop-color="#f3c1ab"/>
+                <stop offset="100%" stop-color="#ffe6d8"/>
+            </linearGradient>
+            <!-- Pipi Merona Subsurface -->
+            <radialGradient id="anime-blush" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.72"/>
+                <stop offset="65%" stop-color="#fda4af" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+            </radialGradient>
+            <!-- Rambut Perak-Abu Sutera Shiroko -->
+            <linearGradient id="shiroko-hair" x1="15%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="30%" stop-color="#cbd5e1"/>
+                <stop offset="68%" stop-color="#64748b"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+            <!-- Mata Kristal Cyan Shiroko -->
+            <linearGradient id="shiroko-iris" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#082f49"/>
+                <stop offset="40%" stop-color="#0284c7"/>
+                <stop offset="78%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#e0f2fe"/>
+            </linearGradient>
+            <!-- Syal Biru Muda Khas Shiroko -->
+            <linearGradient id="shiroko-scarf" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e0f2fe"/>
+                <stop offset="35%" stop-color="#38bdf8"/>
+                <stop offset="78%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#075985"/>
+            </linearGradient>
+            <!-- Rambut Pirang Emas Bergelombang Nonomi -->
+            <linearGradient id="nonomi-hair" x1="20%" y1="0%" x2="80%" y2="100%">
+                <stop offset="0%" stop-color="#fefce8"/>
+                <stop offset="28%" stop-color="#fde047"/>
+                <stop offset="68%" stop-color="#eab308"/>
+                <stop offset="100%" stop-color="#854d0e"/>
+            </linearGradient>
+            <!-- Mata Kristal Zamrud Nonomi -->
+            <linearGradient id="nonomi-iris" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#022c22"/>
+                <stop offset="42%" stop-color="#059669"/>
+                <stop offset="78%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#d1fae5"/>
+            </linearGradient>
+            <!-- Pita Hijau Khas Nonomi -->
+            <linearGradient id="nonomi-ribbon" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6ee7b7"/>
+                <stop offset="50%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#065f46"/>
+            </linearGradient>
+            <!-- Seragam Abydos Navy-Putih -->
+            <linearGradient id="abydos-blazer" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#334155"/>
+                <stop offset="50%" stop-color="#0f172a"/>
+                <stop offset="100%" stop-color="#020617"/>
+            </linearGradient>
+            <linearGradient id="abydos-shirt" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="75%" stop-color="#e2e8f0"/>
+                <stop offset="100%" stop-color="#94a3b8"/>
+            </linearGradient>
+            <!-- HD Cosplay Gradients: Karakter 1 (Baju Putih Kebiruan) & Karakter 2 (Baju Putih Kekuningan) -->
+            <radialGradient id="hd-cosplay-skin" cx="44%" cy="32%" r="66%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="38%" stop-color="#fff1eb"/>
+                <stop offset="76%" stop-color="#f6cbb8"/>
+                <stop offset="100%" stop-color="#d79b82"/>
+            </radialGradient>
+            <linearGradient id="hd-cosplay-neck" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#cf8f75"/>
+                <stop offset="48%" stop-color="#f7d0bf"/>
+                <stop offset="100%" stop-color="#fff3ed"/>
+            </linearGradient>
+            <linearGradient id="hd-white-blue-outfit" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="46%" stop-color="#e0f2fe"/>
+                <stop offset="82%" stop-color="#7dd3fc"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+            <linearGradient id="hd-ice-blue-trim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#bae6fd"/>
+                <stop offset="55%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0369a1"/>
+            </linearGradient>
+            <linearGradient id="hd-white-gold-outfit" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="46%" stop-color="#fefce8"/>
+                <stop offset="82%" stop-color="#fde047"/>
+                <stop offset="100%" stop-color="#ca8a04"/>
+            </linearGradient>
+            <linearGradient id="hd-warm-gold-trim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="55%" stop-color="#facc15"/>
+                <stop offset="100%" stop-color="#a16207"/>
+            </linearGradient>
+            <filter id="hd-studio-glint" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="1.4" result="softGlint"/>
+                <feMerge>
+                    <feMergeNode in="softGlint"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+            <!-- Filter Glow 4D -->
+            <filter id="halo-glow-4d" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="2.6" result="blur"/>
+                <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- TOP PROMO BAR DENGAN HITUNG MUNDUR 3 HARI -->
+    <div class="bg-accent-orange text-white text-xs sm:text-sm font-semibold py-2 px-4 border-b-2 border-navy-900">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+            <div class="flex items-center gap-2 uppercase tracking-wider font-display">
+                <i class="fa-solid fa-bolt text-navy-900"></i>
+                <span>PROMO SPESIAL PEMULA: HEMAT 40% BERAKHIR DALAM</span>
+            </div>
+            <div class="font-mono font-bold bg-navy-900 text-accent-cyan px-3 py-0.5 border border-white tracking-widest" id="top-countdown">
+                03H : 00J : 00M : 00D
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER DENGAN MENU & TOMBOL MODE GELAP -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-sm text-white border-b-2 border-navy-700">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-accent-orange flex items-center justify-center border-2 border-white group-hover:bg-accent-cyan group-hover:text-navy-950 transition-colors">
+                    <i class="fa-solid fa-fish-fins text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-xl sm:text-2xl tracking-wider uppercase block leading-none">
+                        STRIKE<span class="text-accent-orange">PRO</span>
+                    </span>
+                    <span class="text-[10px] tracking-[0.22em] text-accent-cyan uppercase font-mono block">
+                        STARTER PACK
+                    </span>
+                </div>
+            </a>
+
+            <!-- Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-7 font-display uppercase text-sm tracking-wider">
+                <a href="#keunggulan" class="hover:text-accent-orange transition-colors">Keunggulan</a>
+                <a href="#isi-paket" class="hover:text-accent-orange transition-colors">Isi Paket</a>
+                <a href="#harga" class="hover:text-accent-orange transition-colors">Harga Promo</a>
+                <a href="#testimoni" class="hover:text-accent-orange transition-colors">Testimoni</a>
+            </nav>
+
+            <!-- Tombol Interaksi Header -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Tombol Mode Gelap / Terang -->
+                <button id="theme-toggle" type="button" aria-label="Ubah Mode Gelap atau Terang" class="px-3 py-2.5 bg-navy-800 hover:bg-navy-700 border-2 border-navy-600 text-xs sm:text-sm font-display uppercase tracking-wider flex items-center gap-2 transition-colors cursor-pointer">
+                    <i id="theme-icon" class="fa-solid fa-moon text-accent-cyan"></i>
+                    <span id="theme-label" class="hidden sm:inline">Mode Gelap</span>
+                </button>
+
+                <!-- Tombol Pesan Header -->
+                <button onclick="openOrderModal()" class="hidden sm:inline-flex items-center gap-2 bg-accent-orange hover:bg-accent-orangeHover text-white font-display font-bold uppercase text-xs sm:text-sm tracking-wider px-4 py-2.5 border-2 border-white transition-colors cursor-pointer">
+                    <span>Pesan</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <!-- Tombol Hamburger Mobile -->
+                <button id="mobile-menu-btn" type="button" aria-label="Buka Menu Navigasi" class="md:hidden w-10 h-10 bg-navy-800 border-2 border-navy-600 flex items-center justify-center text-white hover:border-accent-orange cursor-pointer">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-t-2 border-navy-700 px-4 py-4 space-y-3 font-display uppercase text-sm tracking-wider">
+            <a href="#keunggulan" class="mobile-link block py-2 px-3 bg-navy-900 border-l-4 border-accent-orange hover:bg-navy-800">Keunggulan</a>
+            <a href="#isi-paket" class="mobile-link block py-2 px-3 bg-navy-900 border-l-4 border-accent-cyan hover:bg-navy-800">Isi Paket (4 Item)</a>
+            <a href="#harga" class="mobile-link block py-2 px-3 bg-navy-900 border-l-4 border-accent-orange hover:bg-navy-800">Harga Promo</a>
+            <a href="#testimoni" class="mobile-link block py-2 px-3 bg-navy-900 border-l-4 border-accent-cyan hover:bg-navy-800">Testimoni</a>
+            <button onclick="openOrderModal(); document.getElementById('mobile-menu').classList.add('hidden');" class="w-full py-3 bg-accent-orange text-white font-bold uppercase tracking-wider border-2 border-white text-center cursor-pointer">
+                Pesan Sekarang
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-navy-900 bg-grid-navy text-white border-b-4 border-accent-orange overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Kolom Kiri: Copywriting & CTA Utama -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-navy-800 border-l-4 border-accent-cyan px-3 py-1.5 text-xs font-mono uppercase tracking-widest text-accent-cyan">
+                        <i class="fa-solid fa-crosshairs"></i>
+                        <span>ANAK-ANAK • REMAJA • DEWASA</span>
+                    </div>
+
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl uppercase leading-[1.08] tracking-tight">
+                        STRIKEPRO <br>
+                        <span class="text-accent-orange">STARTER PACK</span> <br>
+                        SIAP TARIK IKAN
+                    </h1>
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed border-l-2 border-navy-600 pl-4">
+                        Paket pancing pemula praktis anti-ribet berisi <strong class="text-white">1 Joran, 2 Mata Kail, 1 Pelampung, dan 1 Gulung Senar</strong>. Dirancang ringan untuk anak-anak, lincah bagi remaja, dan tetap tangguh untuk orang dewasa!
+                    </p>
+
+                    <!-- Kotak Hitung Mundur Hero -->
+                    <div class="bg-navy-950 border-2 border-navy-700 p-4">
+                        <div class="text-xs font-display uppercase tracking-widest text-slate-400 mb-2 flex items-center gap-2">
+                            <span class="w-2 h-2 bg-accent-orange inline-block animate-ping"></span>
+                            <span>Sisa Waktu Harga Promo 3 Hari:</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center font-mono">
+                            <div class="bg-navy-800 border border-navy-600 p-2">
+                                <span id="cd-days" class="text-xl sm:text-2xl font-bold text-white block">03</span>
+                                <span class="text-[10px] text-accent-cyan uppercase">Hari</span>
+                            </div>
+                            <div class="bg-navy-800 border border-navy-600 p-2">
+                                <span id="cd-hours" class="text-xl sm:text-2xl font-bold text-white block">00</span>
+                                <span class="text-[10px] text-accent-cyan uppercase">Jam</span>
+                            </div>
+                            <div class="bg-navy-800 border border-navy-600 p-2">
+                                <span id="cd-minutes" class="text-xl sm:text-2xl font-bold text-white block">00</span>
+                                <span class="text-[10px] text-accent-cyan uppercase">Menit</span>
+                            </div>
+                            <div class="bg-navy-800 border border-navy-600 p-2">
+                                <span id="cd-seconds" class="text-xl sm:text-2xl font-bold text-accent-orange block">00</span>
+                                <span class="text-[10px] text-accent-cyan uppercase">Detik</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol CTA Utama -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                        <button onclick="openOrderModal()" class="bg-accent-orange hover:bg-accent-orangeHover text-white font-display font-bold uppercase tracking-wider text-base px-7 py-4 border-2 border-white shadow-boxy transition-transform active:translate-y-0.5 flex items-center justify-center gap-3 cursor-pointer">
+                            <span>Pesan Sekarang</span>
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                        <a href="#isi-paket" class="bg-navy-800 hover:bg-navy-700 text-white font-display font-bold uppercase tracking-wider text-sm px-6 py-4 border-2 border-navy-600 flex items-center justify-center gap-2 transition-colors">
+                            <span>Cek 4 Item</span>
+                            <i class="fa-solid fa-chevron-down text-accent-cyan"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Showcase Paket Pancing Diapit Anime Proporsional Shiroko & Nonomi (4D Render) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-navy-800 border-2 border-accent-cyan p-3 sm:p-4 shadow-boxy-cyan relative">
+                        <!-- Top Bar Bingkai -->
+                        <div class="flex items-center justify-between border-b-2 border-navy-700 pb-2 mb-3 text-[11px] font-mono text-accent-cyan">
+                            <span>// EDITION: ABYDOS ANGLER SQUAD</span>
+                            <span class="bg-accent-orange text-white px-2 py-0.5 font-bold">4-IN-1 READY</span>
+                        </div>
+
+                        <div class="grid grid-cols-12 gap-2.5 items-stretch">
+                            
+                            <!-- SISI KIRI: COSPLAYER HD BAJU PUTIH KEBIRUAN (SHIROKO INSPIRED) -->
+                            <div class="col-span-6 sm:col-span-4 order-2 sm:order-1 bg-navy-950 border-2 border-navy-700 p-2 flex flex-col justify-between relative overflow-hidden">
+                                <div class="w-full anim-float-l">
+                                    <svg viewBox="0 0 220 330" class="w-full h-auto drop-shadow-[0_12px_20px_rgba(56,189,248,0.32)]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cosplayer cantik berambut perak dengan telinga serigala dan halo biru muda memakai baju putih kebiruan dengan grafik HD jernih">
+                                        <!-- Refleksi Cahaya Studio HD -->
+                                        <g class="anim-mote-1" filter="url(#hd-studio-glint)">
+                                            <polygon points="28,66 31,73 38,76 31,79 28,86 25,79 18,76 25,73" fill="#ffffff"/>
+                                        </g>
+                                        <g class="anim-mote-2" filter="url(#hd-studio-glint)">
+                                            <circle cx="192" cy="58" r="3" fill="#e0f2fe"/>
+                                            <circle cx="186" cy="94" r="2.2" fill="#38bdf8"/>
+                                        </g>
+
+                                        <!-- Halo Biru Muda HD -->
+                                        <g class="anim-halo" filter="url(#halo-glow-4d)" transform="translate(110, 22) rotate(-5)">
+                                            <ellipse cx="0" cy="0" rx="44" ry="9" fill="none" stroke="#38bdf8" stroke-width="3.6"/>
+                                            <ellipse cx="0" cy="0" rx="33" ry="5.5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+                                            <line x1="-50" y1="0" x2="-39" y2="0" stroke="#bae6fd" stroke-width="3"/>
+                                            <line x1="39" y1="0" x2="50" y2="0" stroke="#bae6fd" stroke-width="3"/>
+                                        </g>
+
+                                        <!-- Kostum Cosplayer Putih Kebiruan (White & Ice-Blue Outfit) -->
+                                        <g class="anim-breathe">
+                                            <!-- Tunik / Jaket Cosplay Putih Kebiruan -->
+                                            <path d="M52 204 C56 184, 80 178, 110 178 C140 178, 164 184, 168 204 L178 325 L42 325 Z" fill="url(#hd-white-blue-outfit)" stroke="#e0f2fe" stroke-width="1.2"/>
+                                            <!-- Panel Aksen Biru Es di Tengah Dada -->
+                                            <polygon points="86,178 134,178 126,256 110,268 94,256" fill="#ffffff" stroke="#38bdf8" stroke-width="1.8"/>
+                                            <polygon points="103,188 117,188 120,244 110,254 100,244" fill="url(#hd-ice-blue-trim)"/>
+                                            <!-- Trim & Kancing Biru Muda Jernih -->
+                                            <circle cx="110" cy="198" r="3.2" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+                                            <circle cx="110" cy="216" r="3.2" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+                                            <circle cx="110" cy="234" r="3.2" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+                                            <!-- Garis Kilau Kain Satin Putih Kebiruan -->
+                                            <path d="M62 206 L53 320" stroke="#ffffff" stroke-width="2.6" opacity="0.85" stroke-linecap="round"/>
+                                            <path d="M158 206 L167 320" stroke="#e0f2fe" stroke-width="2.2" opacity="0.75" stroke-linecap="round"/>
+                                            <!-- Leher Halus -->
+                                            <path d="M97 148 L123 148 L125 182 L95 182 Z" fill="url(#hd-cosplay-neck)"/>
+                                        </g>
+
+                                        <!-- Wajah Cosplayer Cantik Berambut Perak Pendek -->
+                                        <g class="anim-head-l">
+                                            <!-- Rambut Belakang Perak-Abu Halus -->
+                                            <path d="M56 104 C52 60, 78 40, 110 40 C142 40, 168 60, 164 104 C166 142, 155 168, 142 176 L78 176 C65 168, 54 142, 56 104 Z" fill="url(#shiroko-hair)"/>
+
+                                            <!-- Telinga Serigala Cosplay -->
+                                            <g class="anim-ear-l">
+                                                <path d="M68 68 L55 24 L92 50 Z" fill="url(#shiroko-hair)" stroke="#f8fafc" stroke-width="0.9"/>
+                                                <path d="M70 64 L61 33 L86 52 Z" fill="#fda4af" opacity="0.9"/>
+                                            </g>
+                                            <g class="anim-ear-r">
+                                                <path d="M152 68 L165 24 L128 50 Z" fill="url(#shiroko-hair)" stroke="#f8fafc" stroke-width="0.9"/>
+                                                <path d="M150 64 L159 33 L134 52 Z" fill="#fda4af" opacity="0.9"/>
+                                            </g>
+
+                                            <!-- Kontur Wajah Cosplayer Cantik dengan Pencahayaan Studio HD -->
+                                            <path d="M69 86 C69 56, 151 56, 151 86 C151 114, 145 134, 132 146 C122 155, 114 159, 110 159 C106 159, 98 155, 88 146 C75 134, 69 114, 69 86 Z" fill="url(#hd-cosplay-skin)"/>
+                                            <!-- Highlight Pipi & Dahi HD -->
+                                            <ellipse cx="110" cy="76" rx="22" ry="8" fill="#ffffff" opacity="0.32"/>
+
+                                            <!-- Rona Pipi Lembut -->
+                                            <ellipse class="anim-blush" cx="84" cy="123" rx="11" ry="5.5" fill="url(#anime-blush)"/>
+                                            <ellipse class="anim-blush" cx="136" cy="123" rx="11" ry="5.5" fill="url(#anime-blush)"/>
+
+                                            <!-- Alis Halus Rapi -->
+                                            <path d="M77 96 Q89 92 99 96" stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                            <path d="M121 96 Q131 92 143 96" stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                                            <!-- Mata Jernih dengan Refleksi Cahaya & Kedipan Halus -->
+                                            <g class="anim-blink">
+                                                <path d="M77 107 Q89 99 100 107 Q98 117 89 117 Q79 117 77 107 Z" fill="#ffffff"/>
+                                                <ellipse cx="89" cy="108.5" rx="7.2" ry="8.2" fill="url(#shiroko-iris)"/>
+                                                <ellipse cx="89" cy="108.5" rx="3.1" ry="4.1" fill="#020617"/>
+                                                <circle cx="85.8" cy="104.5" r="2.8" fill="#ffffff"/>
+                                                <circle cx="92.3" cy="112" r="1.4" fill="#ffffff" opacity="0.95"/>
+                                                <path d="M75 106 Q89 97 101 106" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                                                <path d="M120 107 Q131 99 143 107 Q141 117 131 117 Q122 117 120 107 Z" fill="#ffffff"/>
+                                                <ellipse cx="131" cy="108.5" rx="7.2" ry="8.2" fill="url(#shiroko-iris)"/>
+                                                <ellipse cx="131" cy="108.5" rx="3.1" ry="4.1" fill="#020617"/>
+                                                <circle cx="127.8" cy="104.5" r="2.8" fill="#ffffff"/>
+                                                <circle cx="134.3" cy="112" r="1.4" fill="#ffffff" opacity="0.95"/>
+                                                <path d="M119 106 Q131 97 145 106" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                            </g>
+
+                                            <!-- Hidung Halus Jernih -->
+                                            <path d="M109 122 L107.5 127 L110.5 128" stroke="#c27d63" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+
+                                            <!-- Senyum Lembut Cosplayer -->
+                                            <g class="anim-smile">
+                                                <path d="M103 139 Q110 144.5 117 139" stroke="#be123c" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+                                                <path d="M105 141 Q110 143.5 115 141" stroke="#fda4af" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+                                            </g>
+
+                                            <!-- Poni & Helai Rambut Perak Samping -->
+                                            <path d="M62 96 C64 52, 86 42, 110 42 C134 42, 156 52, 158 96 C151 80, 146 76, 141 97 C134 74, 126 70, 120 96 C114 72, 106 72, 100 96 C94 70, 86 74, 79 97 C74 76, 69 80, 62 96 Z" fill="url(#shiroko-hair)"/>
+                                            <path d="M64 90 C61 122, 66 150, 76 168 C73 144, 72 120, 74 96 Z" fill="url(#shiroko-hair)"/>
+                                            <path d="M156 90 C159 122, 154 150, 144 168 C147 144, 148 120, 146 96 Z" fill="url(#shiroko-hair)"/>
+                                            <!-- Kilau Rambut HD -->
+                                            <path d="M74 64 Q110 52 146 64" stroke="#ffffff" stroke-width="3.2" fill="none" opacity="0.9" stroke-linecap="round"/>
+                                        </g>
+
+                                        <!-- Syal & Pita Bahu Putih Kebiruan Tertiup Angin -->
+                                        <g>
+                                            <path d="M72 168 C72 158, 148 158, 148 168 C152 184, 144 195, 110 195 C76 195, 68 184, 72 168 Z" fill="url(#hd-white-blue-outfit)" stroke="#38bdf8" stroke-width="1.4"/>
+                                            <path class="anim-breeze" d="M124 188 L146 246 L124 252 L111 192 Z" fill="url(#hd-ice-blue-trim)" stroke="#ffffff" stroke-width="1"/>
+                                            <path d="M84 170 Q110 164 136 170" stroke="#ffffff" stroke-width="2.2" fill="none" opacity="0.85" stroke-linecap="round"/>
+                                        </g>
+
+                                        <!-- Joran Pancing yang Dipegang -->
+                                        <g class="anim-hand">
+                                            <line x1="66" y1="286" x2="188" y2="128" stroke="#ff5e14" stroke-width="5.5"/>
+                                            <line x1="66" y1="286" x2="188" y2="128" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="12 6"/>
+                                            <line x1="188" y1="128" x2="188" y2="178" stroke="#00d4ff" stroke-width="1.4"/>
+                                            <polygon points="188,178 194,189 188,200 182,189" fill="#ff5e14" stroke="#ffffff" stroke-width="1.2"/>
+                                            <ellipse cx="94" cy="249" rx="10" ry="8" fill="url(#hd-cosplay-skin)"/>
+                                            <ellipse cx="122" cy="214" rx="10" ry="8" fill="url(#hd-cosplay-skin)"/>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="bg-navy-900 border border-accent-cyan/70 py-1 px-2 text-center mt-1 flex items-center justify-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 bg-accent-cyan inline-block animate-ping"></span>
+                                    <span class="font-display font-bold text-[10px] tracking-wider text-accent-cyan uppercase">COSPLAY HD // PUTIH BIRU</span>
+                                </div>
+                            </div>
+
+                            <!-- TENGAH: DIAGRAM 4 ITEM PAKET PANCING -->
+                            <div class="col-span-12 sm:col-span-4 order-1 sm:order-2 bg-navy-950 border-2 border-navy-700 p-2 flex flex-col justify-between">
+                                <svg viewBox="0 0 260 330" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram 4 item paket pancing pemula">
+                                    <rect x="4" y="4" width="252" height="322" fill="#040b16" stroke="#1d3557" stroke-width="1.5"/>
+                                    <line x1="130" y1="4" x2="130" y2="326" stroke="#112240" stroke-width="1" stroke-dasharray="4 4"/>
+                                    <line x1="4" y1="165" x2="256" y2="165" stroke="#112240" stroke-width="1" stroke-dasharray="4 4"/>
+
+                                    <!-- Gelombang Air -->
+                                    <path d="M4 282 L45 272 L85 282 L130 272 L175 282 L215 272 L256 282 L256 326 L4 326 Z" fill="#112240"/>
+                                    <path d="M4 294 L50 284 L95 294 L140 284 L185 294 L230 284 L256 290" stroke="#00d4ff" stroke-width="1.8"/>
+
+                                    <!-- 1. Joran Pancing -->
+                                    <line x1="32" y1="274" x2="226" y2="42" stroke="#ff5e14" stroke-width="7"/>
+                                    <line x1="32" y1="274" x2="226" y2="42" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="10 5"/>
+                                    <line x1="24" y1="283" x2="68" y2="231" stroke="#cbd5e1" stroke-width="13"/>
+                                    <rect x="105" y="177" width="8" height="8" stroke="#00d4ff" stroke-width="1.8" fill="#040b16"/>
+                                    <rect x="155" y="118" width="7" height="7" stroke="#00d4ff" stroke-width="1.8" fill="#040b16"/>
+                                    <rect x="198" y="67" width="6" height="6" stroke="#00d4ff" stroke-width="1.8" fill="#040b16"/>
+
+                                    <!-- 2. Gulungan Senar -->
+                                    <g transform="translate(36, 76)">
+                                        <rect x="0" y="0" width="52" height="40" fill="#1d3557" stroke="#ffffff" stroke-width="1.8"/>
+                                        <rect x="6" y="-5" width="40" height="5" fill="#ff5e14"/>
+                                        <rect x="6" y="40" width="40" height="5" fill="#ff5e14"/>
+                                        <line x1="5" y1="10" x2="47" y2="10" stroke="#00d4ff" stroke-width="1.8"/>
+                                        <line x1="5" y1="20" x2="47" y2="20" stroke="#00d4ff" stroke-width="1.8"/>
+                                        <line x1="5" y1="30" x2="47" y2="30" stroke="#00d4ff" stroke-width="1.8"/>
+                                        <text x="26" y="58" fill="#cbd5e1" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">1X SENAR</text>
+                                    </g>
+
+                                    <!-- Tali Senar -->
+                                    <polyline points="226,42 226,158 184,225" stroke="#00d4ff" stroke-width="1.4" stroke-dasharray="3 3"/>
+                                    <line x1="226" y1="158" x2="236" y2="232" stroke="#00d4ff" stroke-width="1.4"/>
+
+                                    <!-- 3. Pelampung -->
+                                    <g transform="translate(216, 126)">
+                                        <rect x="6" y="0" width="8" height="12" fill="#ffffff"/>
+                                        <polygon points="10,12 19,28 10,44 1,28" fill="#ff5e14" stroke="#ffffff" stroke-width="1.4"/>
+                                        <rect x="8" y="44" width="4" height="10" fill="#00d4ff"/>
+                                        <text x="10" y="68" fill="#cbd5e1" font-family="monospace" font-size="9.5" font-weight="bold" text-anchor="middle">1X PELAMPUNG</text>
+                                    </g>
+
+                                    <!-- 4. Dua Mata Kail -->
+                                    <g transform="translate(166, 222)">
+                                        <path d="M12 0 L12 20 C12 27, 2 27, 2 20 L6 16" stroke="#ffffff" stroke-width="2.2" fill="none"/>
+                                        <path d="M34 4 L34 24 C34 31, 24 31, 24 24 L28 20" stroke="#ffffff" stroke-width="2.2" fill="none"/>
+                                        <text x="18" y="43" fill="#cbd5e1" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">2X KAIL</text>
+                                    </g>
+
+                                    <text x="130" y="313" fill="#00d4ff" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">1 JORAN + 2 KAIL + PELAMPUNG + SENAR</text>
+                                </svg>
+                                <div class="bg-accent-orange text-white py-1 px-2 text-center mt-1 font-display font-bold text-[10px] tracking-wider uppercase">
+                                    PAKET LENGKAP SIAP PAKAI
+                                </div>
+                            </div>
+
+                            <!-- SISI KANAN: COSPLAYER HD BAJU PUTIH KEKUNINGAN (NONOMI INSPIRED) -->
+                            <div class="col-span-6 sm:col-span-4 order-3 bg-navy-950 border-2 border-navy-700 p-2 flex flex-col justify-between relative overflow-hidden">
+                                <div class="w-full anim-float-r">
+                                    <svg viewBox="0 0 220 330" class="w-full h-auto drop-shadow-[0_12px_20px_rgba(250,204,21,0.32)]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cosplayer cantik berambut pirang panjang bergelombang dengan halo emas hijau memakai baju putih kekuningan dengan grafik HD jernih">
+                                        <!-- Refleksi Cahaya Studio HD -->
+                                        <g class="anim-mote-2" filter="url(#hd-studio-glint)">
+                                            <polygon points="188,66 191,73 198,76 191,79 188,86 185,79 178,76 185,73" fill="#ffffff"/>
+                                        </g>
+                                        <g class="anim-mote-1" filter="url(#hd-studio-glint)">
+                                            <circle cx="30" cy="62" r="3" fill="#fef9c3"/>
+                                            <circle cx="24" cy="98" r="2.2" fill="#facc15"/>
+                                        </g>
+
+                                        <!-- Halo Emas-Hijau HD -->
+                                        <g class="anim-halo" filter="url(#halo-glow-4d)" transform="translate(110, 20) rotate(4)">
+                                            <ellipse cx="0" cy="0" rx="42" ry="8.5" fill="none" stroke="#fde047" stroke-width="3.6"/>
+                                            <ellipse cx="0" cy="0" rx="30" ry="5" fill="none" stroke="#34d399" stroke-width="2.2"/>
+                                            <circle cx="0" cy="-8.5" r="3.2" fill="#ffffff"/>
+                                            <circle cx="0" cy="8.5" r="3.2" fill="#ffffff"/>
+                                        </g>
+
+                                        <!-- Rambut Pirang Panjang Bergelombang HD -->
+                                        <g class="anim-breeze">
+                                            <path d="M50 96 C38 156, 34 238, 48 308 L172 308 C186 238, 182 156, 170 96 Z" fill="url(#nonomi-hair)"/>
+                                            <path d="M52 150 Q44 218 56 290" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.78" stroke-linecap="round"/>
+                                            <path d="M168 150 Q176 218 164 290" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.78" stroke-linecap="round"/>
+                                        </g>
+
+                                        <!-- Kostum Cosplayer Putih Kekuningan (White & Warm Golden-Yellow Outfit) -->
+                                        <g class="anim-breathe">
+                                            <path d="M52 204 C56 184, 80 178, 110 178 C140 178, 164 184, 168 204 L178 325 L42 325 Z" fill="url(#hd-white-gold-outfit)" stroke="#fef9c3" stroke-width="1.2"/>
+                                            <!-- Rompi / Panel Putih Kekuningan Jernih -->
+                                            <polygon points="86,178 134,178 126,258 110,270 94,258" fill="#ffffff" stroke="#facc15" stroke-width="1.8"/>
+                                            <!-- Pita Aksen Kuning Hangat & Hijau Lembut -->
+                                            <polygon points="110,195 94,187 97,205" fill="url(#hd-warm-gold-trim)" stroke="#ffffff" stroke-width="1"/>
+                                            <polygon points="110,195 126,187 123,205" fill="url(#hd-warm-gold-trim)" stroke="#ffffff" stroke-width="1"/>
+                                            <polygon points="106,195 100,228 110,221 120,228 114,195" fill="#facc15"/>
+                                            <circle cx="110" cy="195" r="4.2" fill="#ffffff" stroke="#ca8a04" stroke-width="1.4"/>
+                                            <!-- Kilau Kain Putih Kekuningan -->
+                                            <path d="M62 206 L53 320" stroke="#ffffff" stroke-width="2.6" opacity="0.88" stroke-linecap="round"/>
+                                            <path d="M158 206 L167 320" stroke="#fef9c3" stroke-width="2.2" opacity="0.78" stroke-linecap="round"/>
+                                            <!-- Leher Halus -->
+                                            <path d="M97 148 L123 148 L125 182 L95 182 Z" fill="url(#hd-cosplay-neck)"/>
+                                        </g>
+
+                                        <!-- Wajah Cosplayer Cantik Berambut Pirang -->
+                                        <g class="anim-head-r">
+                                            <path d="M69 86 C69 56, 151 56, 151 86 C151 114, 145 134, 132 146 C122 155, 114 159, 110 159 C106 159, 98 155, 88 146 C75 134, 69 114, 69 86 Z" fill="url(#hd-cosplay-skin)"/>
+                                            <ellipse cx="110" cy="76" rx="22" ry="8" fill="#ffffff" opacity="0.34"/>
+
+                                            <!-- Rona Pipi Cantik -->
+                                            <ellipse class="anim-blush" cx="83" cy="122" rx="11.5" ry="5.8" fill="url(#anime-blush)"/>
+                                            <ellipse class="anim-blush" cx="137" cy="122" rx="11.5" ry="5.8" fill="url(#anime-blush)"/>
+
+                                            <!-- Alis Halus -->
+                                            <path d="M77 95 Q89 90 99 95" stroke="#713f12" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                            <path d="M121 95 Q131 90 143 95" stroke="#713f12" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                                            <!-- Mata Zamrud Jernih + Kedipan Halus -->
+                                            <g class="anim-blink">
+                                                <path d="M77 107 Q89 98 100 107 Q98 118 89 118 Q79 118 77 107 Z" fill="#ffffff"/>
+                                                <ellipse cx="89" cy="108.5" rx="7.4" ry="8.4" fill="url(#nonomi-iris)"/>
+                                                <ellipse cx="89" cy="108.5" rx="3.1" ry="4.1" fill="#020617"/>
+                                                <circle cx="85.8" cy="104.5" r="2.9" fill="#ffffff"/>
+                                                <circle cx="92.3" cy="112" r="1.4" fill="#ffffff" opacity="0.95"/>
+                                                <path d="M75 106 Q89 96 101 106" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                                                <path d="M120 107 Q131 98 143 107 Q141 118 131 118 Q122 118 120 107 Z" fill="#ffffff"/>
+                                                <ellipse cx="131" cy="108.5" rx="7.4" ry="8.4" fill="url(#nonomi-iris)"/>
+                                                <ellipse cx="131" cy="108.5" rx="3.1" ry="4.1" fill="#020617"/>
+                                                <circle cx="127.8" cy="104.5" r="2.9" fill="#ffffff"/>
+                                                <circle cx="134.3" cy="112" r="1.4" fill="#ffffff" opacity="0.95"/>
+                                                <path d="M119 106 Q131 96 145 106" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                            </g>
+
+                                            <!-- Hidung Halus -->
+                                            <path d="M109 122 L107.5 127 L110.5 128" stroke="#c27d63" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+
+                                            <!-- Senyum Cantik & Gerakan Halus -->
+                                            <g class="anim-talk">
+                                                <path d="M101 137 Q110 148 119 137 Z" fill="#fb7185" stroke="#9f1239" stroke-width="1.5"/>
+                                                <path d="M104 142 Q110 145 116 142" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                                            </g>
+
+                                            <!-- Poni & Rambut Samping Pirang HD -->
+                                            <path d="M60 98 C62 52, 86 42, 110 42 C134 42, 158 52, 160 98 C150 79, 143 76, 136 96 C128 73, 120 71, 110 95 C100 71, 92 73, 84 96 C77 76, 70 79, 60 98 Z" fill="url(#nonomi-hair)"/>
+                                            <path d="M62 94 C54 140, 58 195, 72 248 C74 202, 72 146, 74 98 Z" fill="url(#nonomi-hair)"/>
+                                            <path d="M158 94 C166 140, 162 195, 148 248 C146 202, 148 146, 146 98 Z" fill="url(#nonomi-hair)"/>
+                                            <path d="M74 63 Q110 51 146 63" stroke="#ffffff" stroke-width="3.4" fill="none" opacity="0.92" stroke-linecap="round"/>
+
+                                            <!-- Pita Hijau-Kuning HD -->
+                                            <g transform="translate(68, 66) rotate(-24)">
+                                                <polygon points="0,0 -15,-9 -15,9" fill="url(#nonomi-ribbon)" stroke="#ffffff" stroke-width="1.1"/>
+                                                <polygon points="0,0 15,-9 15,9" fill="url(#nonomi-ribbon)" stroke="#ffffff" stroke-width="1.1"/>
+                                                <circle cx="0" cy="0" r="4.2" fill="#fde047" stroke="#ffffff" stroke-width="0.9"/>
+                                            </g>
+                                        </g>
+
+                                        <!-- Pose Tangan Cantik Menyambut -->
+                                        <g class="anim-hand" transform="translate(52, 226)">
+                                            <path d="M16 58 L6 16" stroke="url(#hd-cosplay-skin)" stroke-width="11" stroke-linecap="round"/>
+                                            <ellipse cx="6" cy="12" rx="7" ry="8" fill="url(#hd-cosplay-skin)"/>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="bg-navy-900 border border-accent-orange/80 py-1 px-2 text-center mt-1 flex items-center justify-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 bg-accent-orange inline-block animate-ping"></span>
+                                    <span class="font-display font-bold text-[10px] tracking-wider text-amber-300 uppercase">COSPLAY HD // PUTIH KUNING</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: 3 KEUNGGULAN UTAMA -->
+    <section id="keunggulan" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <!-- Badge Cosplayer HD pada Keunggulan -->
+            <div class="inline-flex items-center gap-3 bg-navy-900 text-white dark:bg-navy-800 px-4 py-2 mb-4 border-2 border-navy-900 dark:border-accent-cyan shadow-boxy">
+                <!-- Portrait Cosplayer HD Baju Putih Kebiruan -->
+                <svg viewBox="0 0 90 90" class="w-11 h-11 shrink-0 bg-navy-950 border border-accent-cyan" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <g class="anim-head-l">
+                        <path d="M18 52 C16 24, 32 14, 45 14 C58 14, 74 24, 72 52 L64 84 L26 84 Z" fill="url(#shiroko-hair)"/>
+                        <polygon class="anim-ear-l" points="24,30 16,6 38,20" fill="url(#shiroko-hair)"/>
+                        <polygon class="anim-ear-r" points="66,30 74,6 52,20" fill="url(#shiroko-hair)"/>
+                        <path d="M24 44 C24 26, 66 26, 66 44 C66 60, 60 72, 45 78 C30 72, 24 60, 24 44 Z" fill="url(#hd-cosplay-skin)"/>
+                        <ellipse class="anim-blush" cx="32" cy="58" rx="5.5" ry="2.8" fill="url(#anime-blush)"/>
+                        <ellipse class="anim-blush" cx="58" cy="58" rx="5.5" ry="2.8" fill="url(#anime-blush)"/>
+                        <g class="anim-blink">
+                            <ellipse cx="35" cy="50" rx="4.2" ry="4.8" fill="url(#shiroko-iris)"/>
+                            <circle cx="33.5" cy="48" r="1.7" fill="#ffffff"/>
+                            <ellipse cx="55" cy="50" rx="4.2" ry="4.8" fill="url(#shiroko-iris)"/>
+                            <circle cx="53.5" cy="48" r="1.7" fill="#ffffff"/>
+                        </g>
+                        <path class="anim-smile" d="M41 66 Q45 69.5 49 66" stroke="#be123c" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+                        <path d="M20 46 C22 22, 68 22, 70 46 C62 36, 54 35, 45 47 C36 35, 28 36, 20 46 Z" fill="url(#shiroko-hair)"/>
+                        <path d="M24 76 L66 76 L70 90 L20 90 Z" fill="url(#hd-white-blue-outfit)"/>
+                    </g>
+                </svg>
+
+                <span class="font-display font-bold text-xs sm:text-sm uppercase tracking-widest text-accent-cyan">
+                    Rekomendasi Utama Pemancing Pemula
+                </span>
+
+                <!-- Portrait Cosplayer HD Baju Putih Kekuningan -->
+                <svg viewBox="0 0 90 90" class="w-11 h-11 shrink-0 bg-navy-950 border border-accent-orange" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <g class="anim-head-r">
+                        <path d="M14 52 C12 22, 30 14, 45 14 C60 14, 78 22, 76 52 L72 86 L18 86 Z" fill="url(#nonomi-hair)"/>
+                        <path d="M24 44 C24 26, 66 26, 66 44 C66 60, 60 72, 45 78 C30 72, 24 60, 24 44 Z" fill="url(#hd-cosplay-skin)"/>
+                        <ellipse class="anim-blush" cx="32" cy="58" rx="5.5" ry="2.8" fill="url(#anime-blush)"/>
+                        <ellipse class="anim-blush" cx="58" cy="58" rx="5.5" ry="2.8" fill="url(#anime-blush)"/>
+                        <g class="anim-blink">
+                            <ellipse cx="35" cy="50" rx="4.2" ry="4.8" fill="url(#nonomi-iris)"/>
+                            <circle cx="33.5" cy="48" r="1.7" fill="#ffffff"/>
+                            <ellipse cx="55" cy="50" rx="4.2" ry="4.8" fill="url(#nonomi-iris)"/>
+                            <circle cx="53.5" cy="48" r="1.7" fill="#ffffff"/>
+                        </g>
+                        <path class="anim-talk" d="M40 65 Q45 72 50 65 Z" fill="#fb7185"/>
+                        <path d="M20 46 C22 22, 68 22, 70 46 C62 36, 54 35, 45 47 C36 35, 28 36, 20 46 Z" fill="url(#nonomi-hair)"/>
+                        <polygon points="24,28 16,23 16,33" fill="url(#nonomi-ribbon)"/>
+                        <polygon points="24,28 32,23 32,33" fill="url(#nonomi-ribbon)"/>
+                        <path d="M24 76 L66 76 L70 90 L20 90 Z" fill="url(#hd-white-gold-outfit)"/>
+                    </g>
+                </svg>
+            </div>
+
+            <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight text-navy-900 dark:text-white">
+                3 Keunggulan Utama Paket Ini
+            </h2>
+            <div class="w-20 h-1.5 bg-accent-orange mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Keunggulan 1 -->
+            <div class="bg-white dark:bg-navy-900 border-2 border-navy-900 dark:border-navy-700 p-6 sm:p-8 shadow-boxy-navy hover:-translate-y-1 transition-transform">
+                <div class="w-14 h-14 bg-navy-900 dark:bg-accent-orange text-white flex items-center justify-center text-2xl mb-6 border-2 border-accent-orange dark:border-white">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div class="text-xs font-bold uppercase tracking-widest text-accent-orange mb-1">01 / Ergonomis</div>
+                <h3 class="font-display font-bold text-xl uppercase mb-3 text-navy-900 dark:text-white">
+                    Nyaman Untuk Semua Usia
+                </h3>
+                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                    Bobot joran seimbang dan pegangan busa anti-slip membuatnya mudah dikendalikan oleh <strong>anak-anak, remaja, hingga orang dewasa</strong> yang baru pertama kali memancing.
+                </p>
+            </div>
+
+            <!-- Keunggulan 2 -->
+            <div class="bg-white dark:bg-navy-900 border-2 border-navy-900 dark:border-navy-700 p-6 sm:p-8 shadow-boxy-navy hover:-translate-y-1 transition-transform">
+                <div class="w-14 h-14 bg-navy-900 dark:bg-accent-orange text-white flex items-center justify-center text-2xl mb-6 border-2 border-accent-orange dark:border-white">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div class="text-xs font-bold uppercase tracking-widest text-accent-orange mb-1">02 / Praktis</div>
+                <h3 class="font-display font-bold text-xl uppercase mb-3 text-navy-900 dark:text-white">
+                    Set Lengkap Siap Lempar
+                </h3>
+                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                    Tidak perlu bingung mencocokkan ukuran senar, pelampung, atau mata kail. Semua 4 komponen sudah terukur presisi dan siap dibawa ke kolam maupun sungai.
+                </p>
+            </div>
+
+            <!-- Keunggulan 3 -->
+            <div class="bg-white dark:bg-navy-900 border-2 border-navy-900 dark:border-navy-700 p-6 sm:p-8 shadow-boxy-navy hover:-translate-y-1 transition-transform">
+                <div class="w-14 h-14 bg-navy-900 dark:bg-accent-orange text-white flex items-center justify-center text-2xl mb-6 border-2 border-accent-orange dark:border-white">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="text-xs font-bold uppercase tracking-widest text-accent-orange mb-1">03 / Tangguh</div>
+                <h3 class="font-display font-bold text-xl uppercase mb-3 text-navy-900 dark:text-white">
+                    Lentur & Anti Karat
+                </h3>
+                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                    Batang joran komposit lentur tahan hentakan ikan, dilengkapi 2 mata kail baja karbon anti karat serta senar monofilamen kuat yang tidak mudah kusut.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: RINCIAN ISI PAKET (4 ITEM) -->
+    <section id="isi-paket" class="bg-navy-900 text-white py-16 sm:py-20 border-y-4 border-navy-700">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
+                <div class="flex items-center gap-4 sm:gap-5">
+                    <!-- Ilustrasi Cosplayer HD Baju Putih Kebiruan Memeriksa Isi Paket -->
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 bg-navy-950 border-2 border-accent-cyan p-1.5 shrink-0 shadow-boxy">
+                        <svg viewBox="0 0 140 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cosplayer cantik baju putih kebiruan dengan senyum lembut memeriksa kelengkapan paket">
+                            <g class="anim-halo" filter="url(#halo-glow-4d)" transform="translate(70, 12)">
+                                <ellipse cx="0" cy="0" rx="26" ry="5" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+                            </g>
+                            <g class="anim-breathe">
+                                <path d="M30 118 C34 106, 52 102, 70 102 C88 102, 106 106, 110 118 L116 148 L24 148 Z" fill="url(#hd-white-blue-outfit)" stroke="#e0f2fe" stroke-width="1"/>
+                                <polygon points="56,102 84,102 78,136 70,142 62,136" fill="#ffffff" stroke="#38bdf8" stroke-width="1.4"/>
+                                <rect x="62" y="86" width="16" height="20" fill="url(#hd-cosplay-neck)"/>
+                            </g>
+                            <g class="anim-head-l">
+                                <path d="M36 64 C34 36, 50 24, 70 24 C90 24, 106 36, 104 64 L96 104 L44 104 Z" fill="url(#shiroko-hair)"/>
+                                <polygon class="anim-ear-l" points="44,42 35,14 58,31" fill="url(#shiroko-hair)"/>
+                                <polygon class="anim-ear-l" points="45,40 39,20 55,32" fill="#fda4af"/>
+                                <polygon class="anim-ear-r" points="96,42 105,14 82,31" fill="url(#shiroko-hair)"/>
+                                <polygon class="anim-ear-r" points="95,40 101,20 85,32" fill="#fda4af"/>
+                                <path d="M44 54 C44 34, 96 34, 96 54 C96 72, 88 86, 70 94 C52 86, 44 72, 44 54 Z" fill="url(#hd-cosplay-skin)"/>
+                                <ellipse class="anim-blush" cx="53" cy="74" rx="7" ry="3.5" fill="url(#anime-blush)"/>
+                                <ellipse class="anim-blush" cx="87" cy="74" rx="7" ry="3.5" fill="url(#anime-blush)"/>
+                                <g class="anim-blink">
+                                    <path d="M49 65 Q56 60 63 65 Q61 71 56 71 Q50 71 49 65 Z" fill="#ffffff"/>
+                                    <ellipse cx="56" cy="66" rx="4.5" ry="5.2" fill="url(#shiroko-iris)"/>
+                                    <circle cx="54" cy="63.5" r="1.8" fill="#ffffff"/>
+                                    <path d="M77 65 Q84 60 91 65 Q90 71 84 71 Q78 71 77 65 Z" fill="#ffffff"/>
+                                    <ellipse cx="84" cy="66" rx="4.5" ry="5.2" fill="url(#shiroko-iris)"/>
+                                    <circle cx="82" cy="63.5" r="1.8" fill="#ffffff"/>
+                                </g>
+                                <path class="anim-smile" d="M65 83 Q70 86.5 75 83" stroke="#be123c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                                <path d="M39 58 C41 32, 99 32, 101 58 C92 48, 82 46, 70 60 C58 46, 48 48, 39 58 Z" fill="url(#shiroko-hair)"/>
+                            </g>
+                            <path d="M45 98 C45 92, 95 92, 95 98 L97 112 L43 112 Z" fill="url(#hd-white-blue-outfit)" stroke="#38bdf8" stroke-width="1.1"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-accent-cyan font-display font-bold text-xs uppercase tracking-widest block mb-1">
+                            // GEAR CHECKLIST • COSPLAY PUTIH KEBIRUAN
+                        </span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight">
+                            Rincian 4 Item Dalam Paket
+                        </h2>
+                    </div>
+                </div>
+                <p class="text-slate-300 text-sm max-w-md border-l-2 border-accent-orange pl-4">
+                    "Perlengkapan sudah lengkap dan terukur. Kamu tinggal pasang umpan dan langsung lempar ke titik target."
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Item 1: 1 Joran -->
+                <div class="bg-navy-800 border-2 border-navy-600 p-6 flex flex-col justify-between hover:border-accent-orange transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-accent-orange text-white font-display font-bold text-sm px-2.5 py-1">1 UNIT</span>
+                            <i class="fa-solid fa-wand-magic-sparkles text-accent-cyan text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl uppercase mb-2">1 Joran Pancing</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Panjang ideal & ringan, lentur menahan tarikan ikan, serta nyaman dipegang anak-anak maupun dewasa.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-navy-700 text-xs font-mono text-accent-cyan">
+                        STATUS: SIAP PAKAI
+                    </div>
+                </div>
+
+                <!-- Item 2: 2 Mata Kail -->
+                <div class="bg-navy-800 border-2 border-navy-600 p-6 flex flex-col justify-between hover:border-accent-orange transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-accent-orange text-white font-display font-bold text-sm px-2.5 py-1">2 PCS</span>
+                            <i class="fa-solid fa-anchor text-accent-cyan text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl uppercase mb-2">2 Mata Kail Tajam</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Ujung baja karbon presisi anti karat, sudah termasuk 1 kail cadangan apabila tersangkut di dasar air.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-navy-700 text-xs font-mono text-accent-cyan">
+                        STATUS: SIAP PAKAI
+                    </div>
+                </div>
+
+                <!-- Item 3: 1 Pelampung -->
+                <div class="bg-navy-800 border-2 border-navy-600 p-6 flex flex-col justify-between hover:border-accent-orange transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-accent-orange text-white font-display font-bold text-sm px-2.5 py-1">1 UNIT</span>
+                            <i class="fa-solid fa-bullseye text-accent-cyan text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl uppercase mb-2">1 Pelampung</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Warna cerah kontras tinggi, sangat peka memberi sinyal getaran sekecil apa pun saat umpan disambar.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-navy-700 text-xs font-mono text-accent-cyan">
+                        STATUS: SIAP PAKAI
+                    </div>
+                </div>
+
+                <!-- Item 4: 1 Gulung Senar -->
+                <div class="bg-navy-800 border-2 border-navy-600 p-6 flex flex-col justify-between hover:border-accent-orange transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-accent-orange text-white font-display font-bold text-sm px-2.5 py-1">1 ROLL</span>
+                            <i class="fa-solid fa-circle-notch text-accent-cyan text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl uppercase mb-2">1 Gulung Senar</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Senar monofilamen lentur, anti-kusut, dan memiliki daya tarik tinggi untuk berbagai ikan air tawar.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-navy-700 text-xs font-mono text-accent-cyan">
+                        STATUS: SIAP PAKAI
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: HARGA PROMO CONTOH DENGAN NONOMI PEACE SIGN DI SAMPING -->
+    <section id="harga" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-block bg-accent-orange text-white font-display font-bold text-xs uppercase tracking-widest px-3 py-1 mb-3">
+                Penawaran Promo 3 Hari
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight text-navy-900 dark:text-white">
+                Harga Paket Pemula Lengkap
+            </h2>
+            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-2">
+                Hemat maksimal untuk memulai hobi memancing bersama keluarga atau teman.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Kartu Harga Utama (8 Kolom) -->
+            <div class="lg:col-span-8 bg-white dark:bg-navy-900 border-4 border-navy-900 dark:border-accent-cyan shadow-boxy">
+                <div class="bg-navy-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2 border-b-2 border-navy-700">
+                    <span class="font-display font-bold uppercase tracking-wider text-sm sm:text-base">
+                        <i class="fa-solid fa-star text-accent-orange mr-2"></i>STRIKEPRO STARTER PACK
+                    </span>
+                    <span class="bg-accent-orange text-white text-xs font-bold uppercase px-2.5 py-1">
+                        Hemat Rp 101.000
+                    </span>
+                </div>
+
+                <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <!-- Checklist Isi Paket -->
+                    <div class="md:col-span-7 space-y-3.5">
+                        <h3 class="font-display font-bold text-lg uppercase text-navy-900 dark:text-white">
+                            Yang Kamu Dapatkan:
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 bg-navy-900 dark:bg-accent-orange text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-check"></i></span>
+                                <span><strong>1x Joran Pancing</strong> (Anak, Remaja & Dewasa)</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 bg-navy-900 dark:bg-accent-orange text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-check"></i></span>
+                                <span><strong>2x Mata Kail</strong> Baja Anti Karat</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 bg-navy-900 dark:bg-accent-orange text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-check"></i></span>
+                                <span><strong>1x Pelampung</strong> Sensitif Kontras Tinggi</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 bg-navy-900 dark:bg-accent-orange text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-check"></i></span>
+                                <span><strong>1x Gulung Senar</strong> Kuat & Anti Kusut</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Kotak Harga & Tombol -->
+                    <div class="md:col-span-5 bg-slate-100 dark:bg-navy-800 border-2 border-navy-900 dark:border-navy-600 p-5 text-center">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+                            Harga Normal
+                        </span>
+                        <span class="text-base font-bold text-slate-400 line-through block mb-1">
+                            Rp 250.000
+                        </span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-accent-orange block">
+                            Harga Promo Contoh
+                        </span>
+                        <div class="font-display font-bold text-4xl text-navy-900 dark:text-white my-2">
+                            Rp 149<span class="text-lg">.000</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-4">
+                            *Simulasi harga promosi paket lengkap
+                        </p>
+                        <button onclick="openOrderModal()" class="w-full bg-accent-orange hover:bg-accent-orangeHover text-white font-display font-bold uppercase tracking-wider py-3.5 px-5 border-2 border-navy-900 dark:border-white transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Pesan Sekarang</span>
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Ilustrasi Samping Kartu Harga: Cosplayer HD Baju Putih Kekuningan (4 Kolom) -->
+            <div class="lg:col-span-4 bg-navy-900 border-4 border-navy-900 dark:border-accent-orange p-4 shadow-boxy-navy flex flex-col items-center text-center relative overflow-hidden">
+                <div class="w-full max-w-[230px] anim-float-r">
+                    <svg viewBox="0 0 220 270" class="w-full h-auto drop-shadow-[0_12px_18px_rgba(250,204,21,0.34)]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cosplayer cantik berambut pirang memakai baju putih kekuningan tersenyum ramah di samping kartu harga promo">
+                        <!-- Refleksi Cahaya Studio HD -->
+                        <g class="anim-mote-1" filter="url(#hd-studio-glint)">
+                            <polygon points="184,54 187,60 193,63 187,66 184,72 181,66 175,63 181,60" fill="#ffffff"/>
+                        </g>
+                        <!-- Halo -->
+                        <g class="anim-halo" filter="url(#halo-glow-4d)" transform="translate(115, 18) rotate(5)">
+                            <ellipse cx="0" cy="0" rx="38" ry="8" fill="none" stroke="#fde047" stroke-width="3.2"/>
+                            <ellipse cx="0" cy="0" rx="27" ry="4.5" fill="none" stroke="#34d399" stroke-width="1.8"/>
+                        </g>
+                        <!-- Rambut Pirang Belakang -->
+                        <g class="anim-breeze">
+                            <path d="M56 88 C44 140, 42 205, 54 265 L176 265 C188 205, 186 140, 174 88 Z" fill="url(#nonomi-hair)"/>
+                        </g>
+                        <!-- Kostum Cosplayer Putih Kekuningan -->
+                        <g class="anim-breathe">
+                            <path d="M58 192 C62 174, 86 168, 115 168 C144 168, 168 174, 172 192 L180 268 L50 268 Z" fill="url(#hd-white-gold-outfit)" stroke="#fef9c3" stroke-width="1.1"/>
+                            <polygon points="90,168 140,168 133,234 115,246 97,234" fill="#ffffff" stroke="#facc15" stroke-width="1.5"/>
+                            <polygon points="115,184 101,177 104,192" fill="url(#hd-warm-gold-trim)"/>
+                            <polygon points="115,184 129,177 126,192" fill="url(#hd-warm-gold-trim)"/>
+                            <circle cx="115" cy="184" r="4" fill="#ffffff" stroke="#ca8a04" stroke-width="1.2"/>
+                            <rect x="103" y="138" width="24" height="32" fill="url(#hd-cosplay-neck)"/>
+                        </g>
+                        <!-- Wajah Cosplayer Cantik Berambut Pirang -->
+                        <g class="anim-head-r">
+                            <path d="M74 80 C74 52, 156 52, 156 80 C156 108, 150 126, 137 138 C127 147, 119 151, 115 151 C111 151, 103 147, 93 138 C80 126, 74 108, 74 80 Z" fill="url(#hd-cosplay-skin)"/>
+                            <ellipse cx="115" cy="70" rx="20" ry="7" fill="#ffffff" opacity="0.34"/>
+                            <ellipse class="anim-blush" cx="88" cy="115" rx="11" ry="5.5" fill="url(#anime-blush)"/>
+                            <ellipse class="anim-blush" cx="142" cy="115" rx="11" ry="5.5" fill="url(#anime-blush)"/>
+                            <!-- Mata Kiri Terbuka Jernih -->
+                            <g class="anim-blink">
+                                <path d="M82 100 Q94 91 105 100 Q103 111 94 111 Q84 111 82 100 Z" fill="#ffffff"/>
+                                <ellipse cx="94" cy="101.5" rx="7" ry="8" fill="url(#nonomi-iris)"/>
+                                <ellipse cx="94" cy="101.5" rx="3" ry="4" fill="#020617"/>
+                                <circle cx="91" cy="97.5" r="2.7" fill="#ffffff"/>
+                                <path d="M80 99 Q94 89 106 99" stroke="#451a03" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                            </g>
+                            <!-- Mata Kanan Kedipan Cantik -->
+                            <path d="M124 101 Q136 91 148 101" stroke="#451a03" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                            <!-- Senyum Cantik -->
+                            <g class="anim-talk">
+                                <path d="M105 129 Q115 141 125 129 Z" fill="#fb7185" stroke="#9f1239" stroke-width="1.5"/>
+                                <path d="M108 134 Q115 137 122 134" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+                            </g>
+                            <!-- Poni Pirang & Pita HD -->
+                            <path d="M66 90 C68 48, 92 38, 115 38 C138 38, 162 48, 164 90 C154 72, 147 69, 140 88 C132 66, 124 64, 115 87 C106 64, 98 66, 90 88 C83 69, 76 72, 66 90 Z" fill="url(#nonomi-hair)"/>
+                            <path d="M68 88 C60 132, 64 182, 76 226 C78 184, 76 136, 78 92 Z" fill="url(#nonomi-hair)"/>
+                            <path d="M162 88 C170 132, 166 182, 154 226 C152 184, 154 136, 152 92 Z" fill="url(#nonomi-hair)"/>
+                            <path d="M82 58 Q115 48 148 58" stroke="#ffffff" stroke-width="3.2" fill="none" opacity="0.9" stroke-linecap="round"/>
+                            <g transform="translate(74, 60) rotate(-24)">
+                                <polygon points="0,0 -14,-8 -14,8" fill="url(#nonomi-ribbon)" stroke="#ffffff" stroke-width="1.1"/>
+                                <polygon points="0,0 14,-8 14,8" fill="url(#nonomi-ribbon)" stroke="#ffffff" stroke-width="1.1"/>
+                                <circle cx="0" cy="0" r="4" fill="#fde047" stroke="#ffffff" stroke-width="0.9"/>
+                            </g>
+                        </g>
+                        <!-- Pose Tangan Peace Sign -->
+                        <g class="anim-hand" transform="translate(36, 134)">
+                            <path d="M26 78 L12 24" stroke="url(#hd-cosplay-skin)" stroke-width="11" stroke-linecap="round"/>
+                            <circle cx="11" cy="20" r="7.5" fill="url(#hd-cosplay-skin)"/>
+                            <line x1="9" y1="15" x2="2" y2="-2" stroke="url(#hd-cosplay-skin)" stroke-width="4.2" stroke-linecap="round"/>
+                            <line x1="13" y1="15" x2="20" y2="-2" stroke="url(#hd-cosplay-skin)" stroke-width="4.2" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="w-full bg-navy-950 border-t-2 border-accent-orange pt-2.5 mt-1">
+                    <span class="font-display font-bold text-xs uppercase tracking-wider text-amber-300 block">
+                        "Jangan sampai kehabisan promo 3 harinya ya!"
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: 2 TESTIMONI CONTOH -->
+    <section id="testimoni" class="bg-slate-200/70 dark:bg-navy-900/60 border-t-2 border-slate-300 dark:border-navy-800 py-16 sm:py-24 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block bg-navy-900 text-accent-cyan font-display font-bold text-xs uppercase tracking-widest px-3 py-1 mb-3">
+                    Pengalaman Nyata
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight text-navy-900 dark:text-white">
+                    Testimoni Pemancing Pemula
+                </h2>
+                <div class="w-20 h-1.5 bg-accent-orange mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Testimoni 1 -->
+                <div class="bg-white dark:bg-navy-900 border-2 border-navy-900 dark:border-navy-700 p-6 sm:p-8 shadow-boxy-navy flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-accent-orange gap-1 text-sm">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs font-mono uppercase bg-slate-100 dark:bg-navy-800 px-2 py-1 border border-slate-300 dark:border-navy-600">
+                                Pembeli Terverifikasi
+                            </span>
+                        </div>
+                        <p class="text-slate-700 dark:text-slate-300 italic leading-relaxed mb-6">
+                            "Saya beli 2 paket untuk anak saya yang usia 10 tahun dan buat saya sendiri. Jorannya ringan dan lentur, anak saya langsung berhasil narik ikan nila pertama di kolam pemancingan keluarga!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t-2 border-slate-100 dark:border-navy-800">
+                        <div class="w-12 h-12 bg-navy-900 text-accent-cyan font-display font-bold flex items-center justify-center text-lg border-2 border-accent-orange">
+                            HS
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold uppercase text-navy-900 dark:text-white">Hendra Santoso</h4>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Ayah & Pemancing Akhir Pekan • Madiun</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 2 -->
+                <div class="bg-white dark:bg-navy-900 border-2 border-navy-900 dark:border-navy-700 p-6 sm:p-8 shadow-boxy-navy flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-accent-orange gap-1 text-sm">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs font-mono uppercase bg-slate-100 dark:bg-navy-800 px-2 py-1 border border-slate-300 dark:border-navy-600">
+                                Pembeli Terverifikasi
+                            </span>
+                        </div>
+                        <p class="text-slate-700 dark:text-slate-300 italic leading-relaxed mb-6">
+                            "Baru pertama kali diajak teman mancing di sungai dan langsung pakai paket ini. Praktis banget karena 1 joran, 2 kail, pelampung, sama senarnya sudah lengkap semua dalam satu paket!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t-2 border-slate-100 dark:border-navy-800">
+                        <div class="w-12 h-12 bg-navy-900 text-accent-cyan font-display font-bold flex items-center justify-center text-lg border-2 border-accent-orange">
+                            DA
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold uppercase text-navy-900 dark:text-white">Dimas Ardiansyah (16 Thn)</h4>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Pelajar & Pemancing Pemula • Surabaya</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-950 text-slate-300 border-t-4 border-accent-orange">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-navy-800">
+                <!-- Kolom 1: Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 bg-accent-orange text-white flex items-center justify-center border border-white">
+                            <i class="fa-solid fa-fish-fins"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl tracking-wider text-white uppercase">STRIKE<span class="text-accent-orange">PRO</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Penyedia perlengkapan pancing pemula siap pakai untuk anak-anak, remaja, dan orang dewasa. Praktis, tangguh, dan ramah kantong.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Navigasi Cepat -->
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider mb-4">Navigasi</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#keunggulan" class="hover:text-accent-orange transition-colors">3 Keunggulan Utama</a></li>
+                        <li><a href="#isi-paket" class="hover:text-accent-orange transition-colors">Isi Paket (4 Item)</a></li>
+                        <li><a href="#harga" class="hover:text-accent-orange transition-colors">Harga Promo Spesial</a></li>
+                        <li><a href="#testimoni" class="hover:text-accent-orange transition-colors">Testimoni Pelanggan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Kontak & CTA -->
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider mb-4">Layanan Pelanggan</h4>
+                    <ul class="space-y-2 text-sm text-slate-400 mb-4">
+                        <li><i class="fa-brands fa-whatsapp text-accent-cyan mr-2"></i> 0812-3456-7890 (Simulasi)</li>
+                        <li><i class="fa-regular fa-envelope text-accent-cyan mr-2"></i> halo@strikepro.id</li>
+                        <li><i class="fa-solid fa-location-dot text-accent-cyan mr-2"></i> Jawa Timur, Indonesia</li>
+                    </ul>
+                    <button onclick="openOrderModal()" class="bg-navy-800 hover:bg-accent-orange text-white font-display font-bold text-xs uppercase tracking-wider px-4 py-2.5 border border-navy-600 transition-colors cursor-pointer">
+                        Buka Form Pemesanan
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 STRIKEPRO // STARTER PACK. Hak Cipta Dilindungi.</p>
+                <p>Desain Sudut Kotak • Paket Pancing Pemula</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL FORMULIR SIMULASI PEMESANAN -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/85 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white dark:bg-navy-900 border-4 border-navy-900 dark:border-accent-cyan w-full max-w-lg shadow-boxy my-8 relative">
+            
+            <!-- Header Modal -->
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-navy-700">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-list text-accent-orange"></i>
+                    <h3 id="modal-title" class="font-display font-bold uppercase tracking-wider text-base sm:text-lg">
+                        Simulasi Pemesanan Paket
+                    </h3>
+                </div>
+                <button onclick="closeOrderModal()" class="w-8 h-8 bg-navy-800 hover:bg-accent-orange text-white flex items-center justify-center border border-navy-600 transition-colors cursor-pointer" aria-label="Tutup Modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Konten Form -->
+            <div id="modal-form-container" class="p-6">
+                <div class="bg-slate-100 dark:bg-navy-800 border-l-4 border-accent-orange p-3 mb-5 text-xs sm:text-sm">
+                    <strong class="block text-navy-900 dark:text-white uppercase font-display">STRIKEPRO // STARTER PACK</strong>
+                    <span class="text-slate-600 dark:text-slate-300">1 Joran + 2 Mata Kail + 1 Pelampung + 1 Gulung Senar</span>
+                </div>
+
+                <form id="simulation-form" class="space-y-4">
+                    <div>
+                        <label for="buyer-name" class="block text-xs font-bold uppercase tracking-wider text-navy-900 dark:text-slate-200 mb-1">
+                            Nama Lengkap Pemesan *
+                        </label>
+                        <input type="text" id="buyer-name" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-navy-950 border-2 border-navy-900 dark:border-navy-600 text-sm focus:outline-none focus:border-accent-orange dark:text-white">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="user-category" class="block text-xs font-bold uppercase tracking-wider text-navy-900 dark:text-slate-200 mb-1">
+                                Kategori Pengguna *
+                            </label>
+                            <select id="user-category" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-navy-950 border-2 border-navy-900 dark:border-navy-600 text-sm focus:outline-none focus:border-accent-orange dark:text-white">
+                                <option value="Anak-anak (7-12 Thn)">Anak-anak (7-12 Thn)</option>
+                                <option value="Remaja (13-18 Thn)">Remaja (13-18 Thn)</option>
+                                <option value="Orang Dewasa (19+ Thn)" selected>Orang Dewasa (19+ Thn)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="package-qty" class="block text-xs font-bold uppercase tracking-wider text-navy-900 dark:text-slate-200 mb-1">
+                                Jumlah Paket *
+                            </label>
+                            <input type="number" id="package-qty" min="1" max="20" value="1" required class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-navy-950 border-2 border-navy-900 dark:border-navy-600 text-sm focus:outline-none focus:border-accent-orange dark:text-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="buyer-wa" class="block text-xs font-bold uppercase tracking-wider text-navy-900 dark:text-slate-200 mb-1">
+                            Nomor WhatsApp Aktif *
+                        </label>
+                        <input type="tel" id="buyer-wa" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-navy-950 border-2 border-navy-900 dark:border-navy-600 text-sm focus:outline-none focus:border-accent-orange dark:text-white">
+                    </div>
+
+                    <div>
+                        <label for="buyer-address" class="block text-xs font-bold uppercase tracking-wider text-navy-900 dark:text-slate-200 mb-1">
+                            Kota / Alamat Pengiriman *
+                        </label>
+                        <textarea id="buyer-address" rows="2" required placeholder="Contoh: Jl. Panglima Sudirman No. 12, Mejayan, Kab. Madiun" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-navy-950 border-2 border-navy-900 dark:border-navy-600 text-sm focus:outline-none focus:border-accent-orange dark:text-white"></textarea>
+                    </div>
+
+                    <!-- Ringkasan Total Otomatis -->
+                    <div class="bg-navy-900 text-white p-4 border-2 border-navy-700 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs uppercase text-slate-400 block">Estimasi Total Bayar:</span>
+                            <span class="text-[11px] text-accent-cyan">Harga Promo @ Rp 149.000 / paket</span>
+                        </div>
+                        <div id="total-price-display" class="font-display font-bold text-2xl text-accent-orange">
+                            Rp 149.000
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 pt-2">
+                        <button type="button" onclick="closeOrderModal()" class="w-1/3 bg-slate-200 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 text-navy-900 dark:text-white font-display font-bold uppercase text-xs sm:text-sm py-3.5 border-2 border-navy-900 dark:border-navy-600 transition-colors cursor-pointer">
+                            Batal
+                        </button>
+                        <button type="submit" class="w-2/3 bg-accent-orange hover:bg-accent-orangeHover text-white font-display font-bold uppercase tracking-wider text-xs sm:text-sm py-3.5 border-2 border-navy-900 dark:border-white transition-colors cursor-pointer">
+                            Konfirmasi Pesanan
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tampilan Sukses Simulasi -->
+            <div id="modal-success-container" class="hidden p-6 sm:p-8 text-center space-y-5">
+                <div class="w-16 h-16 bg-emerald-600 text-white mx-auto flex items-center justify-center text-3xl border-2 border-navy-900 dark:border-white">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-accent-cyan">Simulasi Berhasil</span>
+                    <h4 class="font-display font-bold text-2xl uppercase text-navy-900 dark:text-white mt-1">
+                        Pesanan Dicatat!
+                    </h4>
+                </div>
+                <div id="order-summary-box" class="bg-slate-100 dark:bg-navy-800 border-2 border-navy-900 dark:border-navy-600 p-4 text-left text-xs sm:text-sm space-y-1.5 text-slate-700 dark:text-slate-200">
+                    <!-- Diisi lewat JS -->
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                    *Catatan: Ini adalah simulasi formulir pemesanan pada landing page. Tidak ada transaksi nyata yang diproses.
+                </p>
+                <button onclick="resetAndCloseModal()" class="w-full bg-navy-900 hover:bg-accent-orange text-white font-display font-bold uppercase tracking-wider py-3.5 border-2 border-navy-900 dark:border-white transition-colors cursor-pointer">
+                    Selesai & Tutup
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT INTERAKTIF -->
+    <script>
+        // 1. LOGIKA MODE GELAP (DARK MODE TOGGLE)
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeLabel = document.getElementById('theme-label');
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('strikepro_theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlEl.classList.add('dark');
+                updateThemeUI(true);
+            } else {
+                htmlEl.classList.remove('dark');
+                updateThemeUI(false);
+            }
+        }
+
+        function updateThemeUI(isDark) {
+            if (isDark) {
+                themeIcon.className = 'fa-solid fa-sun text-amber-400';
+                if (themeLabel) themeLabel.textContent = 'Mode Terang';
+            } else {
+                themeIcon.className = 'fa-solid fa-moon text-accent-cyan';
+                if (themeLabel) themeLabel.textContent = 'Mode Gelap';
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = htmlEl.classList.toggle('dark');
+            localStorage.setItem('strikepro_theme', isDark ? 'dark' : 'light');
+            updateThemeUI(isDark);
+        });
+
+        initTheme();
+
+        // 2. MENU MOBILE TOGGLE
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. HITUNG MUNDUR PROMOSI 3 HARI REAL-TIME SEJAK HALAMAN DIBUKA
+        const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+        const STORAGE_KEY_END = 'strikepro_promo_end_time';
+
+        function getPromoEndTime() {
+            let savedEnd = localStorage.getItem(STORAGE_KEY_END);
+            const now = Date.now();
+            if (!savedEnd || parseInt(savedEnd, 10) <= now) {
+                const newEnd = now + THREE_DAYS_MS;
+                localStorage.setItem(STORAGE_KEY_END, newEnd.toString());
+                return newEnd;
+            }
+            return parseInt(savedEnd, 10);
+        }
+
+        let promoEndTime = getPromoEndTime();
+
+        function padZero(num) {
+            return num < 10 ? '0' + num : num;
+        }
+
+        function updateCountdown() {
+            const now = Date.now();
+            let diff = promoEndTime - now;
+
+            if (diff <= 0) {
+                promoEndTime = now + THREE_DAYS_MS;
+                localStorage.setItem(STORAGE_KEY_END, promoEndTime.toString());
+                diff = THREE_DAYS_MS;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            const dStr = padZero(days);
+            const hStr = padZero(hours);
+            const mStr = padZero(minutes);
+            const sStr = padZero(seconds);
+
+            document.getElementById('cd-days').textContent = dStr;
+            document.getElementById('cd-hours').textContent = hStr;
+            document.getElementById('cd-minutes').textContent = mStr;
+            document.getElementById('cd-seconds').textContent = sStr;
+
+            document.getElementById('top-countdown').textContent = `${dStr}H : ${hStr}J : ${mStr}M : ${sStr}D`;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 4. MODAL FORMULIR SIMULASI PEMESANAN
+        const orderModal = document.getElementById('order-modal');
+        const simulationForm = document.getElementById('simulation-form');
+        const qtyInput = document.getElementById('package-qty');
+        const totalPriceDisplay = document.getElementById('total-price-display');
+        const formContainer = document.getElementById('modal-form-container');
+        const successContainer = document.getElementById('modal-success-container');
+        const orderSummaryBox = document.getElementById('order-summary-box');
+
+        const UNIT_PRICE = 149000;
+
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toLocaleString('id-ID');
+        }
+
+        function updateTotalPrice() {
+            let qty = parseInt(qtyInput.value, 10);
+            if (isNaN(qty) || qty < 1) qty = 1;
+            const total = qty * UNIT_PRICE;
+            totalPriceDisplay.textContent = formatRupiah(total);
+        }
+
+        qtyInput.addEventListener('input', updateTotalPrice);
+
+        function openOrderModal() {
+            orderModal.classList.remove('hidden');
+            orderModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrderModal() {
+            orderModal.classList.add('hidden');
+            orderModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function resetAndCloseModal() {
+            simulationForm.reset();
+            updateTotalPrice();
+            successContainer.classList.add('hidden');
+            formContainer.classList.remove('hidden');
+            closeOrderModal();
+        }
+
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) {
+                closeOrderModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !orderModal.classList.contains('hidden')) {
+                closeOrderModal();
+            }
+        });
+
+        simulationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('buyer-name').value.trim();
+            const category = document.getElementById('user-category').value;
+            const qty = parseInt(qtyInput.value, 10) || 1;
+            const wa = document.getElementById('buyer-wa').value.trim();
+            const address = document.getElementById('buyer-address').value.trim();
+            const total = formatRupiah(qty * UNIT_PRICE);
+
+            orderSummaryBox.innerHTML = `
+                <div class="flex justify-between border-b border-slate-300 dark:border-navy-700 pb-1">
+                    <span class="text-slate-500 dark:text-slate-400">Nama Pemesan:</span>
+                    <strong class="text-right">${name}</strong>
+                </div>
+                <div class="flex justify-between border-b border-slate-300 dark:border-navy-700 pb-1">
+                    <span class="text-slate-500 dark:text-slate-400">Kategori:</span>
+                    <strong class="text-right">${category}</strong>
+                </div>
+                <div class="flex justify-between border-b border-slate-300 dark:border-navy-700 pb-1">
+                    <span class="text-slate-500 dark:text-slate-400">No. WhatsApp:</span>
+                    <strong class="text-right">${wa}</strong>
+                </div>
+                <div class="flex justify-between border-b border-slate-300 dark:border-navy-700 pb-1">
+                    <span class="text-slate-500 dark:text-slate-400">Jumlah Paket:</span>
+                    <strong class="text-right">${qty} Paket Lengkap</strong>
+                </div>
+                <div class="flex justify-between border-b border-slate-300 dark:border-navy-700 pb-1">
+                    <span class="text-slate-500 dark:text-slate-400">Tujuan Kirim:</span>
+                    <strong class="text-right max-w-[60%]">${address}</strong>
+                </div>
+                <div class="flex justify-between pt-1 text-base">
+                    <span class="font-bold">Total Simulasi:</span>
+                    <strong class="text-accent-orange font-display">${total}</strong>
+                </div>
+            `;
+
+            formContainer.classList.add('hidden');
+            successContainer.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
